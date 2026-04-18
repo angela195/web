@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Angela Valenzuela - Associate in Computer Technology student with experience in manufacturing, vending, and data encoding.">
+    <meta name="theme-color" content="#e94560">
+    <title>Angela Valenzuela | Portfolio</title>
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Custom Properties - Design System */
+        :root {
+            --color-primary: #1a1a2e;
+            --color-secondary: #16213e;
+            --color-accent: #e94560;
+            --color-accent-hover: #d63d56;
+            --color-text: #f5f5f5;
+            --color-text-muted: #a8a8b3;
+            --color-surface: rgba(255, 255, 255, 0.03);
+            --color-border: rgba(255, 255, 255, 0.1);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.3);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --transition-fast: 0.2s ease;
+            --transition-base: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            --container-max: 1200px;
+            --section-padding: clamp(3rem, 8vw, 6rem);
+        }
+
+        /* Reset & Base */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f0f1e 0%, var(--color-primary) 50%, var(--color-secondary) 100%);
+            color: var(--color-text);
+            line-height: 1.6;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Typography Scale */
+        h1, h2, h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            line-height: 1.2;
+            font-weight: 600;
+        }
+
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+        h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+        h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+
+        /* Layout Utilities */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 clamp(1rem, 5vw, 3rem);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: clamp(2rem, 5vw, 4rem);
+        }
+
+        .section-header h2 {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--color-accent);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--color-text-muted);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Skip Link for Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-accent);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+            z-index: 10000;
+            text-decoration: none;
+            font-weight: 600;
+            transition: top var(--transition-fast);
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 0;
+            background: rgba(15, 15, 30, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+            z-index: 1000;
+            transition: padding var(--transition-base), background var(--transition-base);
+        }
+
+        .navbar.scrolled {
+            padding: 0.75rem 0;
+            background: rgba(15, 15, 30, 0.95);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: opacity var(--transition-fast);
+        }
+
+        .logo:hover {
+            opacity: 0.8;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--color-surface);
+            color: var(--color-text);
+            text-decoration: none;
+            font-size: 1.25rem;
+            border: 1px solid var(--color-border);
+            transition: all var(--transition-base);
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus {
+            background: var(--color-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(233, 69, 96, 0.3);
+            outline: none;
+        }
+
+        .nav-link[aria-current="page"] {
+            background: var(--color-accent);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--color-text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: calc(var(--section-padding) + 80px) 0 var(--section-padding);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(233, 69, 96, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(2rem, 5vw, 4rem);
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, var(--color-accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.125rem, 2vw, 1.5rem);
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            margin-bottom: 2rem;
+            max-width: 540px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--color-accent);
+            color: white;
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(233, 69, 96, 0.35);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-text);
+            border-color: var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-surface);
+            border-color: var(--color-accent);
+        }
+
+        /* Hero Image */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .image-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -20px;
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.15) 0%, transparent 60%);
+            border-radius: var(--radius-lg);
+            z-index: -1;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .hero-img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            background: var(--color-secondary);
+        }
+
+        /* Sections */
+        section {
+            padding: var(--section-padding) 0;
+        }
+
+        .section-alt {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            margin: 0 auto;
+            max-width: calc(var(--container-max) + 4rem);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-image {
+            position: sticky;
+            top: 100px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+        }
+
+        .about-content p {
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .info-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .info-item {
+            background: var(--color-surface);
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform var(--transition-base), border-color var(--transition-base);
+        }
+
+        .info-item:hover {
+            transform: translateY(-2px);
+            border-color: var(--color-accent);
+        }
+
+        .info-label {
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        /* Experience Section */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--color-accent), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            padding-bottom: 2.5rem;
+            opacity: 0;
+            animation: slideIn 0.6s forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.4rem;
+            top: 0.25rem;
+            width: 12px;
+            height: 12px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(233, 69, 96, 0.2);
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+        .timeline-desc {
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        /* Education Grid */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .edu-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        .edu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-accent), transparent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-base);
+        }
+
+        .edu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(233, 69, 96, 0.3);
+        }
+
+        .edu-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .edu-period {
+            color: var(--color-accent);
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .edu-level {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+        .edu-school {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            transition: all var(--transition-base);
+        }
+
+        .skill-card:hover {
+            transform: scale(1.03);
+            border-color: var(--color-accent);
+            box-shadow: var(--shadow-md);
+        }
+
+        .skill-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            background: rgba(233, 69, 96, 0.1);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 1.5rem;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Contact */
+        .contact-section {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.08) 0%, rgba(22, 33, 62, 0.4) 100%);
+            border-radius: var(--radius-lg);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .contact-card {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            transition: all var(--transition-base);
+            text-align: center;
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-5px);
+            border-color: var(--color-accent);
+        }
+
+        .contact-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 1.25rem;
+            background: rgba(233, 69, 96, 0.1);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 1.75rem;
+            color: var(--color-accent);
+        }
+
+        .contact-label {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-value {
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+
+        .contact-value a {
+            color: var(--color-text);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+            word-break: break-word;
+        }
+
+        .contact-value a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid var(--color-border);
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                order: 2;
+            }
+
+            .hero-visual {
+                order: 1;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                position: relative;
+                top: 0;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(15, 15, 30, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                transition: right var(--transition-base);
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .navbar, .hero-actions, .menu-toggle {
+                display: none;
+            }
+
+            body {
+                background: white;
+                color: #000;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 2rem 0;
+            }
+
+            section {
+                page-break-inside: avoid;
+                padding: 2rem 0;
+            }
+
+            .edu-card, .skill-card, .contact-card {
+                break-inside: avoid;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Accessibility Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <a href="#home" class="logo" aria-label="Angela Valenzuela Home">Angela.</a>
+            
+            <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+                ☰
+            </button>
+            
+            <ul class="nav-menu" id="nav-menu" role="menubar">
+                <li role="none"><a href="#home" class="nav-link" role="menuitem" aria-label="Home">🏠</a></li>
+                <li role="none"><a href="#about" class="nav-link" role="menuitem" aria-label="About">👤</a></li>
+                <li role="none"><a href="#experience" class="nav-link" role="menuitem" aria-label="Experience">💼</a></li>
+                <li role="none"><a href="#education" class="nav-link" role="menuitem" aria-label="Education">🎓</a></li>
+                <li role="none"><a href="#skills" class="nav-link" role="menuitem" aria-label="Skills">🛠️</a></li>
+                <li role="none"><a href="#contact" class="nav-link" role="menuitem" aria-label="Contact">📧</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home" aria-labelledby="hero-heading">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <h1 id="hero-heading" class="hero-title">Angela<br>Valenzuela</h1>
+                        <p class="hero-subtitle">Computer Technology Student</p>
+                        <p class="hero-description">
+                            Dedicated professional with hands-on experience in manual manufacturing, vending operations, and data encoding. Currently pursuing Associate in Computer Technology at North Hills College of Asia, committed to delivering reliable service and continuous growth.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                            <a href="#experience" class="btn btn-secondary">View Experience</a>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-visual">
+                        <figure class="image-wrapper">
+                            <img src="angela.png" 
+                                 alt="Professional portrait of Angela Valenzuela" 
+                                 class="hero-img"
+                                 loading="eager"
+                                 width="400"
+                                 height="400">
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section-alt" aria-labelledby="about-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="about-heading">About Me</h2>
+                    <p>Personal background and details</p>
+                </div>
+                
+                <div class="about-grid">
+                    <figure class="about-image">
+                        <img src="angela.png" 
+                             alt="Angela Valenzuela portrait"
+                             loading="lazy"
+                             width="300"
+                             height="300">
+                    </figure>
+                    
+                    <div class="about-content">
+                        <p>
+                            I am Angela Valenzuela, a 19-year-old student from Paracale, Camarines Norte. With experience spanning manual manufacturing, vending, and encoding, I bring a strong work ethic and adaptability to every role. Currently advancing my technical skills through formal education in Computer Technology.
+                        </p>
+                        
+                        <dl class="info-list">
+                            <div class="info-item">
+                                <dt class="info-label">Age</dt>
+                                <dd class="info-value">19 years</dd>
+                            </div>
+                            <div class="info-item">
+                                <dt class="info-label">Birth Date</dt>
+                                <dd class="info-value">July 22, 2006</dd>
+                            </div>
+                            <div class="info-item">
+                                <dt class="info-label">Status</dt>
+                                <dd class="info-value">Single</dd>
+                            </div>
+                            <div class="info-item">
+                                <dt class="info-label">Religion</dt>
+                                <dd class="info-value">Roman Catholic</dd>
+                            </div>
+                            <div class="info-item">
+                                <dt class="info-label">Height</dt>
+                                <dd class="info-value">5'2"</dd>
+                            </div>
+                            <div class="info-item">
+                                <dt class="info-label">Weight</dt>
+                                <dd class="info-value">42 kg</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" aria-labelledby="experience-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="experience-heading">Work Experience</h2>
+                    <p>J&T Express Paracale DH Branch</p>
+                </div>
+                
+                <figure style="text-align: center; margin-bottom: 3rem;">
+                    <img src="work.jpg" 
+                         alt="J&T Express logistics facility" 
+                         style="width: 100%; max-width: 900px; height: auto; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);"
+                         loading="lazy"
+                         width="900"
+                         height="500">
+                </figure>
+                
+                <div class="timeline">
+                    <article class="timeline-item">
+                        <h3 class="timeline-title">Manual Manufacturing</h3>
+                        <p class="timeline-desc">Hands-on production experience including quality control, assembly processes, and maintaining safety standards in manufacturing environments.</p>
+                    </article>
+                    
+                    <article class="timeline-item">
+                        <h3 class="timeline-title">Vendor Operations</h3>
+                        <p class="timeline-desc">Retail sales and inventory management, developing strong customer service skills and operational efficiency in fast-paced settings.</p>
+                    </article>
+                    
+                    <article class="timeline-item">
+                        <h3 class="timeline-title">Data Encoding</h3>
+                        <p class="timeline-desc">Professional data entry and document processing, ensuring accuracy and confidentiality in information management systems.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" aria-labelledby="education-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="education-heading">Education</h2>
+                    <p>Academic journey and qualifications</p>
+                </div>
+                
+                <div class="education-grid">
+                    <article class="edu-card">
+                        <div class="edu-period">📅 2010 — 2018</div>
+                        <h3 class="edu-level">Primary Education</h3>
+                        <p class="edu-school">Batobalani Elementary School</p>
+                    </article>
+                    
+                    <article class="edu-card">
+                        <div class="edu-period">📅 2018 — 2022</div>
+                        <h3 class="edu-level">Junior High School</h3>
+                        <p class="edu-school">Batobalani National High School</p>
+                    </article>
+                    
+                    <article class="edu-card">
+                        <div class="edu-period">📅 2022 — 2024</div>
+                        <h3 class="edu-level">Senior High School</h3>
+                        <p class="edu-school">Batobalani National High School</p>
+                    </article>
+                    
+                    <article class="edu-card">
+                        <div class="edu-period">📅 2024 — Present</div>
+                        <h3 class="edu-level">Associate in Computer Technology</h3>
+                        <p class="edu-school">North Hills College of Asia (NCA)</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section-alt" aria-labelledby="skills-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="skills-heading">Core Competencies</h2>
+                    <p>Professional skills and strengths</p>
+                </div>
+                
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <div class="skill-icon">🎯</div>
+                        <h3 class="skill-name">Self Motivation</h3>
+                    </article>
+                    
+                    <article class="skill-card">
+                        <div class="skill-icon">⏱️</div>
+                        <h3 class="skill-name">Time Management</h3>
+                    </article>
+                    
+                    <article class="skill-card">
+                        <div class="skill-icon">💬</div>
+                        <h3 class="skill-name">Communication</h3>
+                    </article>
+                    
+                    <article class="skill-card">
+                        <div class="skill-icon">🔧</div>
+                        <h3 class="skill-name">Problem Solving</h3>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="contact-heading">Get In Touch</h2>
+                    <p>Let's connect and explore opportunities</p>
+                </div>
+                
+                <div class="contact-grid">
+                    <article class="contact-card">
+                        <div class="contact-icon">📱</div>
+                        <h3 class="contact-label">Phone</h3>
+                        <p class="contact-value">
+                            <a href="tel:+639815126943">+63 981 512 6943</a>
+                        </p>
+                    </article>
+                    
+                    <article class="contact-card">
+                        <div class="contact-icon">✉️</div>
+                        <h3 class="contact-label">Email</h3>
+                        <p class="contact-value">
+                            <a href="mailto:angelavalenzuela525@gmail.com">angelavalenzuela525@gmail.com</a>
+                        </p>
+                    </article>
+                    
+                    <article class="contact-card">
+                        <div class="contact-icon">📍</div>
+                        <h3 class="contact-label">Location</h3>
+                        <p class="contact-value">
+                            Brgy. Dagang, Purok 4<br>
+                            Paracale, Camarines Norte<br>
+                            Philippines
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="year">2026</span> Angela Valenzuela. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dynamic year update
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+
+        menuToggle?.addEventListener('click', () => {
+            const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+            menuToggle.setAttribute('aria-expanded', !isExpanded);
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle?.setAttribute('aria-expanded', 'false');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.edu-card, .skill-card, .timeline-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Active nav link highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.removeAttribute('aria-current');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
